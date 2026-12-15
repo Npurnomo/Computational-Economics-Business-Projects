@@ -1,0 +1,18 @@
+{
+  "_captured_run_id": "r_8558fedbb9664a2ea855de4eb5db6343",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROCEDURE IML used (Total process time):",
+    "NOTE: The data set WORK.RESULT has 21 observations and 23 variables.",
+    "NOTE: PROCEDURE SGPLOT used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_order_point_simulation",
+  "source_file": "OrderPointDetermination.sas",
+  "source_blob_sha": "8cd7534938669ca66adaf19a4497f6361023b4f1",
+  "source_commit": "589c13805aca90d848e924c1dae0d033a293f9ab",
+  "notes": "Inventory order-point simulation, PROC SUMMARY and BOXPLOT; script unmodified"
+}

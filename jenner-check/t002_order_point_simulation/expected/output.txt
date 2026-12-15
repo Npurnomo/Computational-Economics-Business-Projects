@@ -1,0 +1,40 @@
+                                               Order point determination          09:27 Tuesday, December 15, 2026     1
+
+                                                                             unmet_
+           Obs    o_s    it    _TYPE_    _FREQ_    inv    sales    demand       d      numberoforder    inv_p
+
+            1      5      1       0        30      183      65       185       120           27          1023
+            2      5      2       0        30      169      65       181       116           27          1004
+            3      5      3       0        30      120      65       196       131           28           990
+            4      5      4       0        10      175      50        61        11            7           315
+
+                                            Box Plot for Inventory Position       09:27 Tuesday, December 15, 2026     2
+
+                                                 The BOXPLOT Procedure
+
+Skeletal Plots for Inventory Position
+
+o_s                   N          Min           Q1       Median           Q3          Max         Mean      Std Dev
+------------------------------------------------------------------------------------------------------------
+5                     4       315.00       652.50       997.00      1013.50      1023.00       833.00       345.60
+------------------------------------------------------------------------------------------------------------
+                                               Box Plot for service level         09:27 Tuesday, December 15, 2026     3
+
+                                                 The BOXPLOT Procedure
+
+Skeletal Plots for Service level
+
+o_s                   N          Min           Q1       Median           Q3          Max         Mean      Std Dev
+------------------------------------------------------------------------------------------------------------
+5                     4         0.33         0.34         0.36         0.59         0.82         0.47         0.24
+------------------------------------------------------------------------------------------------------------
+                                              Box Plot for Number of Order        09:27 Tuesday, December 15, 2026     4
+
+                                                 The BOXPLOT Procedure
+
+Skeletal Plots for numberoforder
+
+o_s                   N          Min           Q1       Median           Q3          Max         Mean      Std Dev
+------------------------------------------------------------------------------------------------------------
+5                     4         7.00        17.00        27.00        27.50        28.00        22.25        10.18
+------------------------------------------------------------------------------------------------------------

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_leslie_population_projection",
+  "source_file": "LeslieModelForPopulationProjection.sas",
+  "source_blob_sha": "fba60601ef382f379917455ca02e409d0a1c2ebb",
+  "source_commit": "589c13805aca90d848e924c1dae0d033a293f9ab",
+  "notes": "Leslie matrix projection in IML, then SGPLOT; script unmodified"
+}
