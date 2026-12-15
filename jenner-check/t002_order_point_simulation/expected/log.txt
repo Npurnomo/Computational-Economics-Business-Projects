@@ -1,0 +1,146 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          Title Order point determination ;
+4
+5          data inven;
+6          r_p = 30;
+7          	do o_s = 5 to 30 by 5;
+8          		do it = 1 to 1000; *Re run the model a number of times;
+9          	   	 	nday = 30 ; * Number of days considered ;
+10         			inv = 50  ; * starting inventory ;
+11               		inv_p=50 ; * Inventory position ;
+12         		do ii = 1 to nday ;
+13         			b_inv = inv;  *Beginning of the day inventory;
+14         			if ii= or_time then inv = inv + o_s; *if day of the orders arrive from suppliers;
+15
+16         		demand = rantbl (9897653, .01, .02, .04, .06, .09, .14, .18, .22, .16, .06, .02) - 1;
+17
+18         *Sell the demanded items where there is sufficient inventory or all invesntory;
+19
+20         		if demand <= inv then sales = demand; else sales = inv;
+21
+22         *Define Unment sales as the absolute value of the difference between demand and sales;
+23         			unmet_d = abs(sales-demand);
+24         *Remove the items from inventory;
+25         			Inv = inv-sales;
+26
+27         *Remove items from inventory position;
+28         			inv_p = inv_p - sales ;
+29
+30          * When inventory goes below reorder point determine when order will arrive.
+31          Add the new items to the inventory position immeadiately
+32         Note the new items cannot be stocked for one day;
+33
+34          				if inv_p <= r_p then do;
+35         				 or_time = ii + rantbl(9897653,.2,.6,.2) + 3 ;
+36         				 inv_p = inv_p + o_s ;
+37
+38         				 end;
+39          output ;
+40          		end;
+41          	end; * end of daily loop ;
+42          end; * end of iteration loop ;
+43
+44         	label
+45         	ii = day of month
+46         	r_p = Order Point
+47         	nday = Total Number of Days
+48         	inv = Inventory at end of day
+49         	b_inv = Inventory at beginning of day
+50         	demand = # of Demand
+51         	sales = # sold
+52         	unmet_d = Unmet demand
+53         	inv_p = Inventory Position;
+54         	run;
+
+NOTE: The data set WORK.INVEN has 1000 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.63 seconds
+      cpu time            0.63 seconds
+      
+
+55
+56
+57
+58         data inven ; set inven ;
+59            numberoforder = (inv<=30) ;
+60
+61         proc summary data= inven; by o_s it; var inv sales demand unmet_d numberoforder inv_p;
+
+NOTE: There were 100 observations read from the data set WORK.INVEN.
+NOTE: The data set WORK.INVEN has 100 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+62         output out=inv_tot sum= ; run;
+NOTE: The data set WORK.INV_TOT has 4 observations and 10 variables.
+NOTE: PROCEDURE SUMMARY used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64         proc print data = inv_tot;
+65
+66         data inv_tot; set inv_tot ;
+
+NOTE: There were 4 observations read from the data set WORK.INV_TOT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+67         serv_lev = sales / demand ;
+68         label
+69         serv_lev = Service level;
+70
+71         ods graphics off; title 'Box Plot for Inventory Position';
+72         proc boxplot data=inv_tot;
+
+NOTE: There were 4 observations read from the data set WORK.INV_TOT.
+NOTE: The data set WORK.INV_TOT has 4 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: ODS Graphics is OFF.
+73         plot inv_p*o_s ;
+74         insetgroup mean stddev /pos=topoff
+75         header = 'Statistics by Order Point';
+76         run;
+NOTE: PROCEDURE BOXPLOT used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.09 seconds
+      
+
+77
+78         ods graphics off;
+NOTE: ODS Graphics is OFF.
+79         title 'Box Plot for service level';
+80         proc boxplot data=inv_tot;
+81         plot serv_lev*o_s ;
+82         insetgroup mean stddev /pos=topoff
+83         header = 'Statistics by Order Point';
+84         run;
+NOTE: PROCEDURE BOXPLOT used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+85
+86         ods graphics off; title 'Box Plot for Number of Order';
+NOTE: ODS Graphics is OFF.
+87         proc boxplot data=inv_tot;
+88         plot numberoforder*o_s ;
+89         insetgroup mean stddev /pos=topoff
+90         header = 'Statistics by Order Point';
+91         run;
+NOTE: PROCEDURE BOXPLOT used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
